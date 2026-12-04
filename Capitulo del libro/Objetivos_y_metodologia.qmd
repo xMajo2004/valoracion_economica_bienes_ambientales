@@ -1,0 +1,195 @@
+# Objetivos y metodología
+
+## Objetivos
+
+### Objetivo general
+Analizar el comportamiento de los precios comerciales del cacao en Zamora Chinchipe durante el periodo 2012–2026, mediante herramientas estadísticas y econométricas, para identificar los factores asociados con sus diferencias.
+
+### Objetivos específicos
+
+**Objetivo específico 1.**
+  
+Describir las características de los recursos genéticos del cacao nativo y el comportamiento de sus precios comerciales en Zamora Chinchipe, mediante herramientas estadísticas descriptivas que permitan reconocer su importancia ambiental y económica.
+
+**Objetivo específico 2.**
+  
+  Estimar un modelo econométrico que permita identificar los factores asociados con las diferencias en los precios comerciales del cacao en Zamora Chinchipe durante el periodo 2012–2026.
+
+### 5.3. Pregunta de investigación
+
+¿Qué factores están asociados con las diferencias en los precios comerciales del cacao en Zamora Chinchipe durante el periodo 2012–2026?
+  
+  ## 6. Metodología
+  
+  ### 6.1. Enfoque de la investigación
+  
+La presente investigación tiene un enfoque cuantitativo, debido a que utiliza información numérica para analizar el comportamiento de los precios comerciales del cacao en la provincia de Zamora Chinchipe. El estudio es de tipo descriptivo y correlacional, ya que primero busca conocer cómo se distribuyen los datos disponibles y posteriormente identificar las diferencias de precios asociadas con las características comerciales, territoriales y temporales del cacao.
+
+Para desarrollar la investigación se utilizan herramientas estadísticas y econométricas mediante el programa Stata. El análisis descriptivo permite organizar la información a través de tablas de frecuencias, promedios, porcentajes y gráficos, mientras que el análisis econométrico permite estudiar la relación entre los precios comerciales y variables como el cantón, el tipo de producto, el año y la transacción.
+
+El estudio se desarrolla a partir de información secundaria y presenta un diseño no experimental, debido a que las variables se analizan tal como se encuentran registradas en la base de datos. Por esta razón, los resultados permiten identificar relaciones estadísticas, pero no establecer relaciones directas de causa y efecto.
+
+### 6.2. Fuentes de información
+
+La principal fuente de información corresponde a los registros oficiales de precios del cacao publicados por el Ministerio de Agricultura y Ganadería del Ecuador. A partir de esta base se seleccionaron 350 observaciones de la provincia de Zamora Chinchipe, correspondientes al periodo 2012–2026. Los registros incluyen información sobre el cantón, el tipo de producto, la transacción, el año y el precio por kilogramo, lo que permite desarrollar el análisis estadístico y econométrico.
+
+Como fuente complementaria se considera el estudio de Fouet et al. (2022), que presenta información sobre las accesiones de cacao nativo recolectadas en diferentes zonas de la Amazonía ecuatoriana. Esta investigación permite conocer las características geográficas y genéticas del cacao, así como reconocer su importancia para la conservación de la biodiversidad.
+
+Es importante señalar que ambas fuentes contienen información diferente y corresponden a distintas unidades de análisis. Los registros comerciales permiten estudiar las diferencias en los precios del cacao, mientras que la información genética permite contextualizar su importancia ambiental. Sin embargo, no existe una relación directa identificada entre las accesiones estudiadas y los registros comerciales.
+
+Por esta razón, el modelo econométrico utiliza únicamente la información comercial del Ministerio de Agricultura y Ganadería. Los datos disponibles permiten analizar las diferencias de precios, pero no estimar el valor económico de la conservación de los recursos genéticos ni la disposición a pagar por su protección.
+
+### 6.3. Variables de estudio
+
+Para el análisis econométrico se utiliza como variable dependiente el precio comercial del cacao expresado en dólares por kilogramo. Como variables explicativas se consideran el cantón, el producto, el tipo de transacción y el año de registro. Estas variables permiten analizar las diferencias de precios según las características disponibles en la base de datos.
+
+**Tabla 1. Variables de estudio**
+  
+  | Variable | Descripción | Tipo de variable | Función |
+  |---|---|---|---|
+  | Precio por kilogramo | Precio comercial del cacao expresado en dólares por kilogramo. | Cuantitativa continua | Dependiente |
+  | Cantón | Lugar donde se registra el precio comercial. | Cualitativa nominal | Explicativa |
+  | Producto | Tipo y presentación comercial del cacao. | Cualitativa nominal | Explicativa |
+  | Transacción | Tipo de operación comercial: compra o venta. | Cualitativa dicotómica | Explicativa |
+  | Año | Año en el que se registra el precio, incorporado mediante categorías. | Categórica temporal | Explicativa |
+  
+  *Nota. Elaboración propia con base en los registros de precios del Ministerio de Agricultura y Ganadería.*
+  
+  ### 6.4. Modelo econométrico
+  
+  Se utiliza el método de Mínimos Cuadrados Ordinarios (MCO) para analizar los factores asociados con las diferencias en los precios comerciales del cacao. El modelo considera las características territoriales, comerciales y temporales de los registros disponibles.
+
+La especificación general del modelo es:
+  
+  $$
+  P_i=\beta_0+\sum_{j=1}^{J-1}\alpha_j C_{ij}+\sum_{k=1}^{K-1}\gamma_k D_{ik}+\delta T_i+\sum_{t=1}^{A-1}\theta_t Y_{it}+\varepsilon_i
+$$
+  
+  Donde:
+  
+  - Pᵢ: precio comercial del cacao en dólares por kilogramo.
+- β₀: constante del modelo.
+- Cᵢⱼ: variables indicadoras correspondientes a los cantones.
+- Dᵢₖ: variables indicadoras correspondientes a los tipos de producto.
+- Tᵢ: tipo de transacción comercial.
+- Yᵢₜ: variables indicadoras correspondientes a los años de registro.
+- εᵢ: término de error.
+- J, K y A: número de categorías de cantones, productos y años, respectivamente.
+
+Las variables explicativas se incorporan mediante categorías, tomando una categoría de referencia para cada grupo. Los coeficientes estimados permiten identificar las diferencias promedio de precios respecto a dichas categorías, manteniendo constantes las demás variables incluidas en el modelo.
+
+Además, se utilizan errores estándar robustos debido a que las pruebas econométricas identificaron problemas de heterocedasticidad.
+
+Para evaluar la estabilidad de los resultados se realizaron estimaciones adicionales con muestras restringidas. Primero, se compararon Centinela del Cóndor y El Pangui durante los años 2014–2016. Posteriormente, se estimó un modelo utilizando únicamente registros de cacao seco. Finalmente, se compararon directamente los precios de compra y venta para un mismo producto, cantón, año y mes.
+
+Estas estimaciones permiten conocer si algunas de las relaciones identificadas en el modelo general se mantienen al trabajar con grupos de observaciones más comparables.
+
+### 6.5. Alcance y limitaciones de la investigación
+
+La investigación se concentra en el análisis de los precios comerciales del cacao registrados en cuatro cantones de Zamora Chinchipe. Debido a que la cantidad de observaciones es diferente entre cantones, productos y años, los resultados deben interpretarse considerando la distribución de la información disponible.
+
+Asimismo, la base de datos no contiene información específica sobre las características genéticas del cacao comercializado, los costos de producción, los volúmenes comercializados ni las preferencias de las personas respecto a la conservación ambiental.
+
+Por esta razón, los resultados no permiten estimar la rentabilidad de los productores, el valor económico total del cacao ni los beneficios monetarios asociados con la conservación de sus recursos genéticos. El alcance de la investigación se limita a identificar las diferencias en los precios comerciales y su relación con las variables disponibles.
+
+## 7. Resultados descriptivos
+
+### 7.1. Características generales de los precios del cacao
+
+El análisis descriptivo se realizó utilizando 350 observaciones de precios comerciales del cacao correspondientes a la provincia de Zamora Chinchipe. Los resultados muestran que el precio promedio fue de 2,49 dólares por kilogramo, mientras que la mediana alcanzó los 2,86 dólares. Por otra parte, el precio mínimo registrado fue de 0,77 dólares y el máximo de 9,20 dólares por kilogramo.
+
+La desviación estándar fue de 1,33 dólares por kilogramo, lo que refleja la existencia de diferencias entre los precios observados. Estas variaciones pueden estar relacionadas con el tipo de producto, su presentación, la transacción y el periodo en que se registró la información.
+
+La diferencia entre el precio promedio y la mediana también permite observar que los precios no se distribuyen de manera completamente uniforme. Sin embargo, debido a que la base contiene diferentes tipos de cacao y operaciones comerciales, es necesario analizar los registros por separado para comprender mejor su comportamiento.
+
+### 7.2. Distribución de los registros por cantón
+
+Al analizar la distribución territorial, se identificó que Centinela del Cóndor concentra la mayor cantidad de registros, con 242 observaciones, equivalentes al 69,14 % del total. Le sigue El Pangui, con 90 registros y una participación del 25,71 %. Por su parte, Chinchipe y Palanda presentan nueve observaciones cada uno, que representan el 2,57 %, respectivamente.
+
+En cuanto a los precios promedio, El Pangui presentó el valor más elevado, con 2,70 dólares por kilogramo, seguido de Centinela del Cóndor con 2,43 dólares, Chinchipe con 2,41 dólares y Palanda con 2,32 dólares.
+
+Estas diferencias pueden estar relacionadas con la composición de los productos comercializados y los periodos en los que se registraron los precios en cada cantón. Sin embargo, no necesariamente indican que la ubicación geográfica sea la causa directa de las diferencias observadas.
+
+Además, la información se encuentra concentrada principalmente en Centinela del Cóndor y El Pangui, mientras que Chinchipe y Palanda cuentan con una cantidad reducida de registros. Por esta razón, las comparaciones territoriales deben realizarse con precaución, ya que los resultados no representan necesariamente a todos los cantones de la provincia.
+
+### 7.3. Precios según el tipo de producto
+
+Los resultados muestran que el cacao seco fino de aroma presenta el precio promedio más alto, con 3,42 dólares por kilogramo. Le siguen el cacao seco mezclado, con 2,94 dólares, y el cacao CCN-51 seco, con 2,80 dólares.
+
+Por otra parte, los productos de cacao en baba presentan precios inferiores. El cacao en baba mezclado registra un promedio de 1,06 dólares por kilogramo, el cacao en baba fino de aroma alcanza 1,05 dólares y el cacao en baba CCN-51 presenta un promedio de 0,90 dólares.
+
+Estas diferencias permiten observar que la presentación comercial del cacao está relacionada con los precios registrados. El cacao seco puede alcanzar precios superiores debido a que ha pasado por un proceso de secado y presenta condiciones de humedad diferentes a las del cacao en baba.
+
+Sin embargo, es necesario considerar que un kilogramo de cacao seco no representa una cantidad equivalente a un kilogramo de cacao en baba. Por esta razón, las diferencias observadas no pueden interpretarse directamente como ganancias adicionales ni atribuirse únicamente a la calidad o a las características genéticas del cacao.
+
+### 7.4. Evolución de los precios durante el periodo de estudio
+
+Al revisar los precios comerciales entre 2012 y 2026, se encontraron variaciones entre los distintos años. En 2012, el precio promedio registrado fue de 1,76 dólares por kilogramo, mientras que en 2015 y 2016 se ubicó alrededor de 2,50 dólares.
+
+Los valores promedio más elevados se registraron en 2024 y 2025, con aproximadamente 5,94 y 5,92 dólares por kilogramo, respectivamente. Sin embargo, estos años cuentan únicamente con cuatro observaciones cada uno, mientras que 2026 presenta dos registros.
+
+Las variaciones pueden estar relacionadas con las condiciones del mercado y con los diferentes tipos de productos y transacciones registrados en cada periodo. No obstante, la cantidad reducida de observaciones en los últimos años limita la posibilidad de establecer conclusiones generales sobre el comportamiento del mercado provincial.
+
+Por esta razón, los resultados describen la evolución de los precios disponibles en la base de datos y no necesariamente representan el comportamiento de todos los precios comerciales del cacao en Zamora Chinchipe.
+
+## 8. Resultados econométricos
+
+### 8.1. Estimación del modelo MCO
+
+Para analizar los factores asociados con las diferencias en los precios comerciales del cacao, se estimó un modelo de Mínimos Cuadrados Ordinarios utilizando 350 observaciones. Se incorporaron como variables explicativas el cantón, el tipo de producto, la transacción y el año.
+
+Los resultados muestran que el modelo presenta un R² de 0,9389, lo que indica que las variables incluidas explican aproximadamente el 93,89 % de la variación observada en los precios del cacao dentro de la muestra. Además, la prueba F presentó una probabilidad inferior al 5 %, lo que indica que el modelo es estadísticamente significativo en conjunto. Sin embargo, un elevado nivel de ajuste no garantiza por sí mismo que las relaciones identificadas sean causales.
+
+En cuanto a los cantones, se encontró que El Pangui registra precios aproximadamente 0,32 dólares por kilogramo superiores a Centinela del Cóndor, manteniendo constantes las demás variables. Este resultado fue estadísticamente significativo al 5 %. Por su parte, Palanda presentó una diferencia negativa de aproximadamente 0,21 dólares frente a la categoría de referencia, aunque su interpretación requiere precaución debido al número reducido de observaciones.
+
+Respecto al tipo de producto, se identificó que el cacao seco fino de aroma presenta un precio estimado aproximadamente 0,28 dólares por kilogramo superior al cacao CCN-51 seco, que constituye la categoría de referencia. En cambio, los productos de cacao en baba presentan coeficientes negativos, lo que refleja diferencias comerciales relacionadas con su presentación.
+
+La diferencia positiva del cacao seco fino de aroma permite identificar una asociación entre esta categoría comercial y un mayor precio. Sin embargo, no puede interpretarse como una estimación del valor de sus recursos genéticos, debido a que la base no contiene información que permita identificar directamente estas características.
+
+Finalmente, el tipo de transacción presentó una relación estadísticamente significativa con el precio. Los registros de venta mostraron valores aproximadamente 0,75 dólares por kilogramo superiores a los de compra, manteniendo constantes las demás variables. Esta diferencia corresponde a una relación entre los precios registrados y no representa necesariamente una ganancia para los comercializadores.
+
+### 8.2. Pruebas de diagnóstico
+
+Para evaluar las características del modelo se aplicaron pruebas de multicolinealidad y heterocedasticidad.
+
+La prueba del factor de inflación de la varianza (VIF) presentó un promedio de 8,21. Algunos indicadores correspondientes a las categorías de los años superaron el valor de 10, lo que evidencia la presencia de niveles elevados de multicolinealidad en determinadas variables. Esta situación puede afectar la precisión de algunos coeficientes estimados, por lo que es necesario considerar la distribución temporal de las observaciones y la relación entre las categorías incorporadas en el modelo.
+
+Por otra parte, la prueba de Breusch-Pagan presentó un estadístico chi² de 359,99 y una probabilidad inferior a 0,001. Este resultado permitió rechazar la hipótesis de varianza constante de los errores, encontrando evidencia de heterocedasticidad.
+
+Ante esta situación, se decidió trabajar con errores estándar robustos, con la finalidad de obtener una inferencia estadística más adecuada frente a la heterocedasticidad. Esta corrección no modifica los coeficientes estimados mediante MCO ni soluciona los posibles problemas de multicolinealidad.
+
+Aunque el modelo presenta un ajuste elevado, estos resultados muestran la importancia de reconocer las limitaciones econométricas y las características de los datos antes de establecer conclusiones generales.
+
+### 8.3. Prueba de sensibilidad territorial
+
+Con la finalidad de evaluar la estabilidad de los resultados, se realizó una segunda estimación utilizando únicamente información de Centinela del Cóndor y El Pangui durante los años 2014–2016, periodo en el que ambos cantones cuentan con registros.
+
+Esta estimación incluyó 191 observaciones y presentó un R² de 0,9710. El coeficiente correspondiente a El Pangui fue positivo y estadísticamente significativo, con una diferencia aproximada de 0,29 dólares por kilogramo frente a Centinela del Cóndor.
+
+Este resultado mantiene una relación similar a la encontrada en el modelo completo, donde El Pangui presentó una diferencia positiva de 0,32 dólares por kilogramo. Al considerar únicamente años compartidos, la diferencia se mantiene positiva y presenta una magnitud cercana a la estimación inicial.
+
+Por lo tanto, los resultados aportan evidencia sobre la estabilidad de esta relación dentro de las muestras analizadas. Sin embargo, no permiten afirmar que la ubicación geográfica sea la causa directa de las diferencias de precios ni generalizar los resultados a los demás cantones de Zamora Chinchipe.
+
+### 8.4. Modelo restringido al cacao seco
+
+Posteriormente, se realizó una tercera estimación utilizando solamente registros de cacao seco, con la finalidad de trabajar con productos que contaran con información tanto de compra como de venta y que presentaran condiciones comerciales más comparables.
+
+Esta estimación incluyó 230 observaciones, distribuidas en 115 registros de compra y 115 de venta. El modelo presentó un R² de 0,9249, lo que indica que las variables consideradas explican aproximadamente el 92,49 % de la variación observada en los precios dentro de esta muestra.
+
+Los resultados mostraron que las ventas registraron precios aproximadamente 0,71 dólares por kilogramo superiores a las compras. Asimismo, el cacao seco fino de aroma presentó un coeficiente positivo de 0,19 dólares por kilogramo frente al cacao CCN-51 seco.
+
+Al comparar estos resultados con los del modelo general, se observa que tanto el tipo de transacción como la categoría de cacao seco fino de aroma mantienen una relación positiva con el precio. Esto permite reconocer que algunas de las diferencias identificadas inicialmente se mantienen cuando se excluyen los registros de cacao en baba.
+
+Sin embargo, estas diferencias corresponden a características comerciales observadas y no permiten identificar una prima específica atribuible a la diversidad genética ni estimar el valor económico de su conservación.
+
+### 8.5. Comparación directa de precios de compra y venta
+
+Para complementar los resultados econométricos, se compararon los precios de compra y venta correspondientes al mismo producto, cantón, año y mes. De esta manera, se identificaron 87 combinaciones que contaban con información de ambos tipos de transacción.
+
+Los resultados muestran que la diferencia promedio entre los precios de venta y compra fue de 0,80 dólares por kilogramo, mientras que la diferencia porcentual promedio alcanzó el 29,19 % respecto al precio de compra.
+
+Al analizar las categorías comerciales, se encontró que el cacao seco fino de aroma presentó la mayor diferencia promedio, con 0,87 dólares por kilogramo. Le siguieron el cacao CCN-51 seco, con 0,66 dólares, y el cacao seco mezclado, con 0,53 dólares.
+
+Además, se aplicó una prueba t para determinar si la diferencia promedio era estadísticamente distinta de cero. El resultado presentó un estadístico de 19,23 y una probabilidad inferior al 0,001, lo que permitió rechazar la hipótesis de diferencia promedio igual a cero, bajo los supuestos de la prueba.
+
+Estos resultados muestran que los precios registrados de venta son, en promedio, superiores a los precios de compra dentro de las combinaciones analizadas. No obstante, esta diferencia representa una brecha entre precios comerciales y no una ganancia económica, debido a que no se han descontado los costos de transporte, almacenamiento, procesamiento y comercialización. Tampoco constituye una estimación del valor ambiental de los recursos genéticos del cacao.

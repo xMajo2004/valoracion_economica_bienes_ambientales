@@ -8,6 +8,8 @@ book:
   chapters:
     - index.qmd
     - "Capitulo del libro/Introduccion.qmd"
+    - "Capitulo del libro/Marco_teorico.qmd"
+    - "Capitulo del libro/Objetivos_y_metodologia.qmd"
     - "Capitulo del libro/Resultados.qmd"
     - references.qmd
 

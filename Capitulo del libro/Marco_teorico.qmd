@@ -1,0 +1,133 @@
+# Marco teórico
+
+El análisis de los precios comerciales permite comprender las condiciones en las que se intercambian los productos dentro del mercado. En el caso del cacao, los precios pueden presentar diferencias relacionadas con el tipo de producto, su presentación, el lugar de comercialización y las condiciones del mercado. Estos aspectos son importantes para conocer el comportamiento económico de esta actividad y las posibilidades de ingresos de los productores.
+
+La teoría de la oferta y la demanda permite comprender cómo se determinan los precios de los productos en el mercado. Cuando existe una mayor demanda y la cantidad disponible permanece constante, los precios tienden a aumentar. Por el contrario, cuando la oferta aumenta y la demanda permanece constante, los precios pueden disminuir. En el caso del cacao, estas condiciones pueden variar durante los diferentes periodos de comercialización.
+
+Por otra parte, Rosen (1974), mediante la teoría de los precios hedónicos, explica que los precios de los productos pueden estar relacionados con sus diferentes características. Este planteamiento permite comprender por qué productos pertenecientes a una misma actividad económica pueden presentar distintos precios. En el caso del cacao, las diferencias pueden estar relacionadas con su variedad, presentación y condiciones de comercialización. Sin embargo, en esta investigación únicamente se analizan las características que se encuentran disponibles en los registros comerciales.
+
+Díaz-Montenegro et al. (2018) estudiaron las estrategias económicas de pequeños productores de cacao en Ecuador, considerando las variedades Nacional y CCN-51. Por su parte, Villacis et al. (2022) analizaron la relación entre las características del cacao, las prácticas posteriores a la cosecha y los precios recibidos por los productores. Estos estudios permiten comprender que los precios comerciales pueden variar según las características del producto y las condiciones en las que se comercializa.
+
+Desde una perspectiva ambiental, Hanley y Barbier (2009) explican la importancia de considerar los beneficios que proporcionan los recursos naturales, especialmente aquellos que no cuentan con un precio establecido en el mercado. Asimismo, Carson (2012) presenta la valoración contingente como un método que permite conocer la disposición a pagar de las personas por determinados bienes ambientales. Sin embargo, la aplicación de este método requiere información sobre las preferencias de las personas, la cual no se encuentra disponible en los registros comerciales utilizados en esta investigación.
+
+### 3.2. Diferencia entre el cacao comercial y los recursos genéticos nativos
+
+El cacao comercial se relaciona con la producción, el intercambio y los precios registrados en el mercado, mientras que los recursos genéticos del cacao nativo se relacionan con la diversidad biológica, la conservación y las posibilidades de mejoramiento de variedades.
+
+En el caso ecuatoriano, Loor et al. (2012) estudiaron el origen y las relaciones genéticas de la variedad Nacional, identificando conexiones con poblaciones de cacao de la Amazonía sur del Ecuador. Por su parte, Fouet et al. (2022) analizaron accesiones de cacao nativo recolectadas en diferentes zonas de la Amazonía ecuatoriana, destacando su diversidad genética.
+
+Estas investigaciones permiten reconocer la importancia ambiental del cacao, aunque sus resultados no representan una estimación monetaria de los recursos genéticos. De igual manera, los registros comerciales disponibles no permiten identificar si el cacao comercializado proviene de las poblaciones nativas estudiadas por estos autores.
+
+Por esta razón, la presente investigación utiliza la información genética como antecedente ambiental y los registros oficiales de precios como fuente principal del análisis estadístico y econométrico. Los resultados permiten conocer el comportamiento comercial del cacao, pero no estimar el valor económico de la conservación de sus recursos genéticos.
+
+### 3.3. Evidencia empírica
+
+#### Estudios de Ecuador sobre precios, producción y comercialización del cacao
+
+Díaz-Montenegro et al. (2018) estudiaron las estrategias económicas de pequeños productores de cacao en Ecuador, considerando las variedades Nacional y CCN-51. Encontraron que la falta de mejores precios para algunos productores de cacao Nacional podía dificultar la conservación de esta variedad a mediano plazo. Esta investigación permite reconocer la importancia de los precios comerciales y los incentivos económicos dentro de la actividad cacaotera.
+
+Villacis et al. (2022) analizaron las diferencias en los precios del cacao en Ecuador, considerando las variedades cultivadas y las prácticas realizadas después de la cosecha. Encontraron que actividades como la fermentación y el secado pueden estar relacionadas con los precios recibidos por los productores, independientemente de la variedad cultivada. Esta investigación se relaciona directamente con el presente estudio, debido a que utiliza herramientas econométricas para analizar las diferencias en los precios comerciales del cacao.
+
+Useche y Blare (2013) analizaron las decisiones económicas de pequeños productores de cacao del norte de Ecuador, utilizando un modelo que considera los ingresos y los beneficios no comerciales de la biodiversidad. Encontraron que algunos agricultores preferían los sistemas agroforestales tradicionales, a pesar de que los sistemas modernos podían generar mayores ingresos monetarios. Estos resultados permiten comprender que las decisiones productivas no dependen únicamente de los precios comerciales.
+
+Caicedo-Vargas et al. (2022) estudiaron 90 fincas de cacao en la Amazonía ecuatoriana, de las cuales 44 utilizaban sistemas convencionales y 46 sistemas orgánicos. Mediante un análisis de ciclo de vida y una evaluación económica, encontraron que los sistemas orgánicos presentaban menores impactos ambientales en la mayoría de las categorías estudiadas, sin diferencias estadísticamente significativas en la rentabilidad neta entre ambos sistemas.
+
+Caicedo-Vargas et al. (2023) analizaron información de 279 productores de cacao distribuidos en 86 comunidades amazónicas del Ecuador. Utilizaron análisis de costos y beneficios, indicadores energéticos y técnicas de agrupamiento para comparar sistemas productivos. Encontraron que el manejo agroecológico podía generar ingresos similares a los sistemas convencionales intensivos, pero con mejores resultados ambientales.
+
+Viteri Salazar et al. (2018) estudiaron las condiciones de vida de productores de cacao y café en Orellana y Sucumbíos, utilizando una clasificación de hogares según sus características productivas. Encontraron diferencias en las estrategias de producción, el uso de recursos y las posibilidades económicas de las familias. Estos resultados permiten comprender cómo las condiciones productivas se relacionan con los ingresos de los hogares amazónicos.
+
+Viteri Salazar et al. (2023) analizaron las dificultades que enfrentan los productores kichwas de cacao fino de aroma en la Amazonía ecuatoriana. Encontraron que las limitaciones de capital, infraestructura y organización de la cadena comercial dificultaban mejorar los ingresos de los pequeños productores. Esta investigación permite reconocer que las condiciones de comercialización son importantes para el desarrollo económico de la actividad cacaotera.
+
+Carrera et al. (2026) utilizaron 10.605 registros agrícolas de Ecuador del periodo 2020–2022 para analizar la rentabilidad del cacao mediante modelos de aprendizaje automático. Encontraron que variables relacionadas con la superficie cultivada, los precios, la calidad del suelo y el uso de fertilizantes eran relevantes para explicar los resultados económicos. Este estudio permite reconocer la utilidad de las herramientas cuantitativas para analizar las características económicas de la producción de cacao.
+
+Tennhardt et al. (2022) investigaron 395 fincas de cacao de Ecuador y Uganda para analizar la relación entre la sostenibilidad ambiental y los resultados socioeconómicos. Encontraron beneficios relacionados con la reducción del uso de pesticidas y la conservación de recursos, aunque algunos sistemas también enfrentaban mayores inversiones y dificultades de rentabilidad.
+
+#### Estudios de Ecuador sobre diversidad genética y recursos ambientales del cacao
+
+Fouet et al. (2022) analizaron accesiones de cacao nativo recolectadas en la Amazonía ecuatoriana mediante marcadores genéticos. Encontraron una importante diversidad genética en zonas como Palanda, Nangaritza y Yacuambi, lo que permite reconocer la importancia de conservar estos recursos para futuras investigaciones y el mejoramiento del cacao. Este estudio constituye la fuente de información genética utilizada como antecedente ambiental de la investigación.
+
+Loor Solorzano et al. (2012) investigaron el origen de la variedad Nacional mediante análisis genéticos de poblaciones de cacao. Encontraron relaciones entre esta variedad y materiales presentes en la Amazonía sur del Ecuador. Sus resultados permiten reconocer la importancia científica de conservar las poblaciones nativas de cacao, aunque no proporcionan una estimación económica de su conservación.
+
+Zarrillo et al. (2018) estudiaron evidencias arqueológicas del uso del cacao en Santa Ana-La Florida, provincia de Zamora Chinchipe. Mediante análisis de almidones, teobromina y ADN antiguo, encontraron evidencias de utilización del cacao hace aproximadamente 5.300 años. Este estudio permite comprender su importancia histórica y cultural en la provincia.
+
+Portalanza et al. (2019) estudiaron los servicios ecosistémicos en paisajes agrícolas dominados por cacao en la provincia de Los Ríos. Utilizaron el protocolo ECOSER y herramientas geográficas para identificar beneficios ambientales relacionados con el almacenamiento de carbono y otras funciones ecológicas. Sus resultados permiten reconocer que las áreas productivas también proporcionan beneficios que no se reflejan directamente en los precios comerciales.
+
+Forio et al. (2020) aplicaron modelos de redes bayesianas para estudiar las relaciones entre producción agrícola, disponibilidad de agua y ecoturismo en la cuenca del río Guayas. Encontraron que el cacao presentaba menores rendimientos que otros cultivos evaluados, pero contribuía a mejores condiciones de calidad del agua.
+
+Allen et al. (2024) analizaron sistemas agroforestales dinámicos de cacao en Ecuador, considerando la productividad, la salud del suelo y la diversidad de árboles. Su investigación examinó las posibilidades de integrar especies frutales y maderables en las fincas cacaoteras para mejorar la sostenibilidad de la producción.
+
+Pérez-Neira et al. (2020) analizaron el impacto ambiental de la producción y comercialización de chocolate elaborado con cacao ecuatoriano. Mediante un análisis de ciclo de vida, encontraron que los sistemas orgánicos podían reducir las emisiones frente a los convencionales, aunque el transporte internacional podía disminuir estas ventajas ambientales.
+
+Marchive et al. (2026) investigaron 13 fincas orgánicas de cacao en Esmeraldas, Manabí y Guayas. Mediante ensayos de campo realizados durante aproximadamente dos años y medio, evaluaron los efectos de diferentes insumos orgánicos sobre las características del suelo, la presencia de cadmio y los rendimientos.
+
+Vizuete-Montero et al. (2024) estudiaron alternativas agroecológicas para pequeños y medianos agricultores de la Amazonía ecuatoriana. Utilizaron talleres participativos, visitas a 31 fincas y simulaciones de sistemas agroforestales. Encontraron que algunas alternativas podían aumentar la cobertura de sombra y contribuir a mejorar las condiciones productivas y ambientales de las fincas.
+
+#### Estudios de Ecuador sobre valoración económica ambiental
+
+Campos et al. (2024) analizaron la disposición a pagar por la conservación de tres servicios ecosistémicos de la Reserva de Producción de Fauna Chimborazo. Aplicaron 406 encuestas y utilizaron modelos de valoración contingente dicotómica estimados en Stata. Encontraron valores mensuales de 0,84 dólares para el servicio hídrico, 0,88 dólares para la conservación del suelo y 0,81 dólares para la belleza escénica.
+
+Campos Collaguazo y Jiménez (2025) estudiaron la disposición a pagar por conservar el servicio hídrico de la microcuenca del río Chimborazo. Aplicaron 406 encuestas y utilizaron modelos econométricos de máxima verosimilitud. Encontraron una disposición a pagar de 0,84 dólares mensuales, relacionada con las características de los hogares y sus percepciones ambientales.
+
+Gordillo et al. (2019) investigaron cuánto estarían dispuestos a pagar los hogares ecuatorianos para conservar los bosques. Utilizaron 976 encuestas y métodos de valoración contingente, obteniendo estimaciones de entre 3,17 y 6,28 dólares mensuales por hogar, según el procedimiento aplicado.
+
+Godoy Ponce et al. (2019) analizaron la disposición a pagar por el aprovechamiento y la conservación del recurso hídrico en la parroquia Cubijíes, Ecuador. Mediante métodos de valoración económica y análisis inferencial, estudiaron la relación entre las características socioeconómicas y la conservación del agua.
+
+Bremer et al. (2014) analizaron los resultados ambientales y sociales de los pagos por servicios ecosistémicos en los páramos ecuatorianos. Encontraron que los beneficios de los programas de conservación variaban según las características de las comunidades y los propietarios.
+
+En otra investigación, Bremer y sus colaboradores (2014) estudiaron los factores relacionados con la participación en el programa SocioPáramo de Ecuador. Sus resultados permitieron reconocer que los incentivos económicos y las características sociales son importantes para explicar la participación en programas ambientales.
+
+Hayes et al. (2015) investigaron los pagos por servicios ambientales en territorios comunitarios de Ecuador. Mediante un análisis institucional, encontraron que la participación en estos programas estaba relacionada con el establecimiento de reglas colectivas para conservar los recursos.
+
+Hayes et al. (2017) analizaron cómo los pagos por servicios ambientales influían en las decisiones de uso del suelo de hogares ecuatorianos. Aplicaron una metodología de diferencias en diferencias y modelos Logit, encontrando una reducción de hogares que utilizaban terrenos comunales para actividades de pastoreo.
+
+Mohebalian y Aguilar (2016) estudiaron la efectividad del programa Socio Bosque en la conservación forestal de Pichincha occidental. Utilizaron información geográfica, encuestas y métodos estadísticos para analizar la deforestación evitada.
+
+Mohebalian y Aguilar (2017) investigaron los resultados del programa Socio Bosque en áreas de la Amazonía ecuatoriana. Mediante información geográfica, inventarios forestales y encuestas, encontraron que los bosques inscritos tenían una menor probabilidad de deforestación que los no participantes.
+
+Mohebalian y Aguilar (2018) analizaron las preferencias de propietarios forestales frente a distintos contratos de conservación en la Amazonía ecuatoriana. Encontraron diferencias en las preferencias de los propietarios según las condiciones establecidas en los acuerdos de conservación.
+
+Etchart et al. (2020) estudiaron los efectos de la suspensión de pagos del programa Socio Bosque en Ecuador. Compararon los resultados de conservación de propietarios participantes y no participantes mediante métodos cuasiexperimentales, encontrando que la interrupción de los incentivos podía afectar los resultados ambientales.
+
+Maldonado et al. (2019) analizaron las preferencias de usuarios de manglares en la costa ecuatoriana mediante experimentos de elección. Encontraron que las condiciones de acceso a los recursos y las reglas de conservación influían en la disposición de los participantes a aceptar diferentes acuerdos.
+
+Balaine et al. (2020) estudiaron las preferencias de habitantes de la Amazonía ecuatoriana frente a la degradación ambiental y diferentes compensaciones. Utilizaron experimentos de elección individuales y deliberativos, identificando diferencias en las preferencias de los participantes.
+
+Tanner et al. (2019) realizaron una valoración económica de los servicios ecosistémicos de los manglares de Galápagos. Analizaron beneficios relacionados con el almacenamiento de carbono, la pesca y el turismo, reconociendo beneficios económicos que no se reflejan completamente en su aprovechamiento directo.
+
+Zambrano-Monserrate et al. (2018) estudiaron el valor económico recreativo del Área Nacional de Recreación Playas Villamil, en Ecuador. Mediante el análisis de los costos de viaje y el comportamiento de los visitantes, estimaron un valor de aproximadamente 16,95 dólares por visita y persona.
+
+Raes et al. (2016) analizaron programas de incentivos para la conservación, restauración y plantaciones forestales en el sur del Ecuador, específicamente en Loja. Utilizaron un análisis de portafolio para estudiar las relaciones entre ingresos económicos y riesgos, encontrando que los incentivos podían contribuir a reducir la variabilidad de los ingresos.
+
+Cranford y Mourato (2014) investigaron una alternativa de pagos por servicios ecosistémicos mediante créditos condicionados a prácticas ambientales en Ecuador. Utilizaron experimentos de elección para estudiar las preferencias de los participantes y las posibilidades de promover prácticas de conservación mediante incentivos económicos.
+
+En conjunto, estos estudios permiten comprender que la valoración económica ambiental requiere información y métodos específicos, diferentes de los utilizados para analizar los precios comerciales. Por esta razón, se consideran antecedentes complementarios que permiten establecer los límites de la presente investigación, sin asumir que el precio del cacao representa el valor económico de sus recursos genéticos.
+
+#### Estudios internacionales relacionados con los aspectos económicos y ambientales del cacao
+
+Charry et al. (2025) compararon 15 sistemas de producción de cacao de Colombia, Ecuador y Perú mediante un análisis financiero. Encontraron que la rentabilidad dependía de diferentes condiciones, como los precios de venta, los rendimientos, los costos y la diversificación productiva. Estos resultados permiten reconocer la importancia de los precios dentro del desempeño económico de la actividad cacaotera.
+
+Jezeer et al. (2017) compararon el desempeño económico y ambiental de sistemas de cacao y café con sombra frente a sistemas convencionales intensivos. Encontraron que los sistemas con sombra podían presentar menores rendimientos, pero también menores costos, mejores precios y ventajas para la biodiversidad.
+
+Ofori-Bah y Asafu-Adjaye (2011) analizaron la eficiencia económica de sistemas agroforestales de cacao en Ghana. Utilizaron técnicas econométricas de fronteras de producción para estudiar la relación entre la diversidad de cultivos y la eficiencia. Encontraron que las fincas con varios cultivos podían presentar mejores resultados de eficiencia que los sistemas de monocultivo.
+
+De Beenhouwer et al. (2013) realizaron un metaanálisis de 74 investigaciones sobre sistemas agroforestales de cacao y café. Encontraron que la intensificación agrícola y la transformación de bosques naturales podían reducir la biodiversidad y la provisión de servicios ecosistémicos.
+
+Obeng et al. (2020) estudiaron la valoración económica de los servicios ecosistémicos proporcionados por árboles en fincas cacaoteras de Ghana. Aplicaron encuestas a 340 productores y utilizaron el método de valoración contingente. Este estudio permite comprender que, para estimar monetariamente determinados beneficios ambientales relacionados con el cacao, se requiere información diferente de los precios comerciales del producto.
+
+González-Socorro et al. (2026) analizaron el desempeño ambiental y productivo de diferentes sistemas de cacao mediante información de un ensayo de larga duración. Encontraron que los monocultivos podían alcanzar mayores rendimientos de cacao, mientras que los sistemas agroforestales presentaban ventajas relacionadas con otros alimentos y menores impactos ambientales.
+
+Maney et al. (2022) utilizaron modelos estadísticos de efectos mixtos para analizar cómo los cambios en el uso del suelo afectan la biodiversidad en zonas productoras de cacao. Encontraron que los sistemas agroforestales conservaban una mayor diversidad que los sistemas agrícolas abiertos, aunque menor que los bosques primarios.
+
+En conjunto, las investigaciones revisadas permiten reconocer que el cacao tiene importancia económica, social y ambiental. Los estudios relacionados con la producción y comercialización muestran que los precios pueden presentar diferencias asociadas con las características del producto y las condiciones del mercado. Por otra parte, las investigaciones sobre diversidad genética y conservación permiten comprender la existencia de beneficios ambientales que no se reflejan directamente en los precios comerciales.
+
+### 3.4. Gap científico
+
+Las investigaciones realizadas en Ecuador han estudiado diferentes aspectos del cacao, como su diversidad genética, producción, rentabilidad y comercialización. Loor et al. (2012) y Fouet et al. (2022) se enfocaron principalmente en las características genéticas del cacao nativo, mientras que Díaz-Montenegro et al. (2018) analizaron las estrategias económicas de los pequeños productores. Por su parte, Villacis et al. (2022) estudiaron las diferencias de precios relacionadas con las variedades del cacao y las prácticas posteriores a la cosecha.
+
+A partir de los antecedentes revisados, se identifica la necesidad de profundizar en el comportamiento de los precios comerciales del cacao específicamente en Zamora Chinchipe, considerando las diferencias entre cantones, tipos de productos, transacciones y años de registro. Si bien los estudios anteriores permiten comprender diferentes características económicas y ambientales del cacao, la presente investigación plantea un análisis centrado en los registros comerciales de esta provincia durante el periodo 2012–2026.
+
+### 3.5. Contribución de la investigación
+
+La presente investigación busca aportar información sobre el comportamiento de los precios comerciales del cacao en Zamora Chinchipe mediante el uso de herramientas estadísticas y econométricas. A partir de los registros oficiales del Ministerio de Agricultura y Ganadería, se pretende identificar las diferencias de precios relacionadas con el cantón, el tipo de producto, la transacción y el año de registro.
+
+La contribución del estudio se concentra en proporcionar información económica a nivel provincial que permita comprender mejor las condiciones de comercialización del cacao. Asimismo, se reconoce la importancia ambiental de sus recursos genéticos como antecedente complementario, sin interpretar los resultados comerciales como una estimación monetaria del valor de su conservación.
