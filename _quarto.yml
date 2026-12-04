@@ -2,13 +2,13 @@ project:
   type: book
 
 book:
-  title: "valoracion_economica_bienes_ambientales"
-  author: "Norah Jones"
-  date: "27/10/2026"
+  title: "Recursos genéticos y precios comerciales del cacao en Zamora Chinchipe"
+  author: "María Córdova y Nayelly Vinces"
+  date: "2026-10-27"
   chapters:
     - index.qmd
-    - intro.qmd
-    - summary.qmd
+    - "Capitulo del libro/Introduccion.qmd"
+    - "Capitulo del libro/Resultados.qmd"
     - references.qmd
 
 bibliography: references.bib
@@ -21,5 +21,5 @@ format:
   pdf:
     documentclass: scrreprt
 
-editor: visual
+editor: source
 

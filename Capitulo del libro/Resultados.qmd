@@ -1,0 +1,474 @@
+---
+title: "Resultados"
+format: html
+editor: source
+execute:
+  warning: false
+  message: false
+  echo: false
+---
+
+## Objetivo específico 1
+
+Describir las características de los recursos genéticos del cacao nativo y el comportamiento de sus precios comerciales en Zamora Chinchipe, mediante herramientas estadísticas descriptivas que permitan reconocer su importancia ambiental y económica.
+
+```{r}
+library(readxl)
+library(dplyr)
+library(ggplot2)
+library(tidyr)
+library(knitr)
+library(stringr)
+```
+
+```{r}
+archivo_cacao <- "../Datos/base_2_cacao_nativo.xlsx"
+
+base_origen <- read_excel(archivo_cacao, sheet = "01_Origen_geografico")
+
+base_diversidad <- read_excel(archivo_cacao, sheet = "02_Diversidad_genetica")
+
+base_zonas <- read_excel(archivo_cacao, sheet = "03_Zonas_analisis")
+```
+
+```{r}
+#| include: false
+archivo_espac <- file.path(
+  dirname(archivo_cacao),
+  "produccion_cacao_ecuador_ESPAC.xlsx"
+)
+
+produccion_T1 <- read_excel(archivo_espac, sheet = "T1")
+produccion_T2 <- read_excel(archivo_espac, sheet = "T2")
+produccion_T3 <- read_excel(archivo_espac, sheet = "T3")
+produccion_T4 <- read_excel(archivo_espac, sheet = "T4")
+produccion_T5 <- read_excel(archivo_espac, sheet = "T5")
+produccion_T14 <- read_excel(archivo_espac, sheet = "T14")
+produccion_T70 <- read_excel(archivo_espac, sheet = "T70")
+```
+
+```{r}
+#| include: false
+archivo_precios <- file.path(
+  dirname(archivo_cacao),
+  "precios_comerciales_cacao_ecuador_2012_2026.xlsx.csv"
+)
+
+base_precios <- read.csv2(
+  archivo_precios,
+  header = TRUE,
+  stringsAsFactors = FALSE,
+  row.names = NULL
+)
+
+dim(base_precios)
+names(base_precios)
+```
+
+```{r}
+#| include: false
+cacao_zamora <- base_zonas %>%
+  filter(zona %in% c(1, 2, 3, 4))
+
+kable(cacao_zamora %>%
+        select(zona, origen_geografico, n_accesiones))
+```
+
+```{r}
+#| include: false
+precios_zamora <- base_precios %>%
+  filter(
+    str_detect(
+      toupper(str_squish(DPA_PROVINCIA)),
+      "ZAMORA.*CHINCHIPE"
+    )
+  ) %>%
+  transmute(
+    anio = as.numeric(PACC_ANIO),
+    mes = str_squish(PACC_MES),
+    canton = str_squish(DPA_CANTON),
+    producto = str_squish(PACC_PRODUCTO),
+    transaccion = str_to_title(str_squish(PACC_TIPO)),
+    precio_kg = as.numeric(
+      str_replace(as.character(PACC_USD_KG), ",", ".")
+    )
+  ) %>%
+  filter(
+    !is.na(precio_kg),
+    precio_kg > 0,
+    anio >= 2012,
+    anio <= 2026
+  )
+
+stopifnot(nrow(precios_zamora) > 0)
+
+dim(precios_zamora)
+```
+
+```{r}
+#| include: false
+
+summary(precios_zamora)
+
+unique(precios_zamora$canton)
+
+unique(precios_zamora$producto)
+
+unique(precios_zamora$transaccion)
+
+table(precios_zamora$anio)
+```
+
+```{r}
+#| include: false
+precios_zamora <- precios_zamora %>%
+  mutate(
+    canton = str_to_sentence(str_squish(canton)),
+    producto = str_to_sentence(str_squish(producto)),
+    transaccion = str_to_title(str_squish(transaccion))
+  )
+
+unique(precios_zamora$canton)
+unique(precios_zamora$producto)
+```
+
+## Análisis descriptivo de los recursos genéticos
+
+### Tabla 1. Estadísticos descriptivos de los recursos genéticos del cacao nativo
+
+```{r}
+tabla_1 <- cacao_zamora %>%
+  select(n_accesiones, altitud_media_m, Na, PA, Ho, He, Fis) %>%
+  pivot_longer(
+    cols = everything(),
+    names_to = "Variable",
+    values_to = "Valor"
+  ) %>%
+  group_by(Variable) %>%
+  summarise(
+    Observaciones = sum(!is.na(Valor)),
+    Media = mean(Valor, na.rm = TRUE),
+    Mediana = median(Valor, na.rm = TRUE),
+    Desviacion = sd(Valor, na.rm = TRUE),
+    Minimo = min(Valor, na.rm = TRUE),
+    Maximo = max(Valor, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    Variable = recode(
+      Variable,
+      n_accesiones = "Número de accesiones",
+      altitud_media_m = "Altitud media",
+      Na = "Número promedio de alelos",
+      PA = "Alelos privados",
+      Ho = "Heterocigosidad observada",
+      He = "Heterocigosidad esperada",
+      Fis = "Coeficiente de endogamia"
+    )
+  )
+
+kable(tabla_1, digits = 3)
+```
+
+Interpretación. Los resultados de la Tabla 1 muestran que las cuatro zonas estudiadas presentan diferencias en las características genéticas del cacao nativo. El número de accesiones varía entre 11 y 60, con un promedio de 42 por zona, lo que refleja una distribución desigual de las muestras recolectadas. Por otra parte, la heterocigosidad observada (0,331) es inferior a la esperada (0,383), lo que indica una menor diversidad de heterocigotos respecto a la esperada. Asimismo, la presencia de alelos privados evidencia que existen características genéticas particulares en determinadas zonas. Estos resultados permiten reconocer la importancia de conservar los recursos genéticos del cacao nativo, debido a su potencial ambiental y productivo en Zamora Chinchipe.
+
+### Figura 1. Distribución geográfica de las accesiones del cacao nativo
+
+```{r}
+ggplot(cacao_zamora,
+       aes(x = reorder(origen_geografico, n_accesiones),
+           y = n_accesiones)) +
+  geom_col(fill = "#38761D", width = 0.65) +
+  geom_text(aes(label = n_accesiones),
+            hjust = -0.3, size = 4) +
+  coord_flip() +
+  scale_x_discrete(
+    labels = function(x) str_wrap(x, 30)
+  ) +
+  scale_y_continuous(
+    expand = expansion(mult = c(0, 0.15))
+  ) +
+  labs(
+    x = "Zona geográfica",
+    y = "Número de accesiones"
+  ) +
+  theme_minimal()
+```
+
+Interpretación. La Figura 1 muestra que el cantón El Pangui concentra el mayor número de accesiones de cacao nativo, con 60 muestras, que representan el 35,71 % del total. Le siguen Palanda y Chinchipe con 49 accesiones, y la zona de los ríos Yacuambi, Zamora y bajo Nangaritza con 48. Por otro lado, los altos ríos Nangaritza, Numpatakaime y Shamatak presentan la menor cantidad, con 11 accesiones. Estas diferencias reflejan una distribución desigual de las muestras recolectadas, lo que permite identificar zonas de interés para la conservación de los recursos genéticos del cacao nativo. Sin embargo, una menor cantidad de muestras no significa necesariamente una menor diversidad genética.
+
+### Figura 2. Diversidad genética del cacao nativo por zona geográfica
+
+{r} diversidad_grafico \<- cacao_zamora %\>% select(origen_geografico, Ho, He) %\>% pivot_longer( cols = c(Ho, He), names_to = "Indicador", values_to = "Valor" )
+
+ggplot(diversidad_grafico, aes(x = origen_geografico, y = Valor, fill = Indicador)) + geom_col(position = "dodge", width = 0.7) + coord_flip() + scale_x_discrete( labels = function(x) str_wrap(x, 30) ) + scale_fill_manual( values = c( "Ho" = "#6AA84F", "He" = "#783F04" ), labels = c( "Ho" = "Heterocigosidad observada", "He" = "Heterocigosidad esperada" ) ) + labs( x = "Zona geográfica", y = "Heterocigosidad", fill = "Indicador" ) + theme_minimal() + theme(legend.position = "bottom")
+
+```{r}
+diversidad_grafico <- cacao_zamora %>%
+  select(origen_geografico, Ho, He) %>%
+  pivot_longer(
+    cols = c(Ho, He),
+    names_to = "Indicador",
+    values_to = "Valor"
+  )
+
+ggplot(diversidad_grafico,
+       aes(x = origen_geografico,
+           y = Valor,
+           fill = Indicador)) +
+  geom_col(position = "dodge", width = 0.7) +
+  coord_flip() +
+  scale_x_discrete(
+    labels = function(x) str_wrap(x, 30)
+  ) +
+  scale_fill_manual(
+    values = c(
+      "Ho" = "#6AA84F",
+      "He" = "#783F04"
+    ),
+    labels = c(
+      "Ho" = "Heterocigosidad observada",
+      "He" = "Heterocigosidad esperada"
+    )
+  ) +
+  labs(
+    x = "Zona geográfica",
+    y = "Heterocigosidad",
+    fill = "Indicador"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+
+Interpretación. La Figura 2 muestra que El Pangui presenta los mayores niveles de heterocigosidad observada y esperada, mientras que Palanda y Chinchipe registran los valores más bajos. En las cuatro zonas, la heterocigosidad observada es inferior a la esperada, siendo esta diferencia más evidente en los altos ríos Nangaritza, Numpatakaime y Shamatak. Este comportamiento podría estar relacionado con el cruzamiento entre individuos genéticamente emparentados o con la estructura de las poblaciones. Por ello, resulta importante conservar los recursos genéticos de las diferentes zonas, ya que su diversidad puede contribuir a la adaptación y al mejoramiento del cacao nativo.
+
+### Figura 3. Distribución altitudinal del cacao nativo
+
+```{r}
+ggplot(cacao_zamora,
+       aes(x = origen_geografico,
+           y = altitud_media_m)) +
+  geom_errorbar(
+    aes(ymin = altitud_min_m,
+        ymax = altitud_max_m),
+    width = 0.2,
+    color = "#38761D",
+    linewidth = 1
+  ) +
+  geom_point(
+    color = "#783F04",
+    size = 4
+  ) +
+  coord_flip() +
+  scale_x_discrete(
+    labels = function(x) str_wrap(x, 30)
+  ) +
+  labs(
+    subtitle = "Altitud mínima, media y máxima",
+    x = "Zona geográfica",
+    y = "Altitud (m s. n. m.)"
+  ) +
+  theme_minimal()
+```
+
+Interpretación. La Figura 3 muestra que el cacao nativo se encuentra distribuido en diferentes rangos altitudinales dentro de Zamora Chinchipe. Palanda y Chinchipe presentan la mayor altitud promedio, con aproximadamente 1.031,5 metros sobre el nivel del mar, mientras que los altos ríos Nangaritza, Numpatakaime y Shamatak registran la menor altitud promedio, con 918,4 metros. Asimismo, Palanda y Chinchipe presentan el rango altitudinal más amplio. Estas diferencias permiten reconocer que el cacao nativo está presente en distintas condiciones geográficas y ambientales, lo que resalta la importancia de conservar los espacios naturales donde se desarrolla.
+
+## Análisis descriptivo de los precios comerciales
+
+### Tabla 2. Estadísticos descriptivos de los precios comerciales del cacao
+
+```{r}
+tabla_2 <- precios_zamora %>%
+  summarise(
+    Observaciones = n(),
+    Media = mean(precio_kg),
+    Mediana = median(precio_kg),
+    Desviacion = sd(precio_kg),
+    Minimo = min(precio_kg),
+    Maximo = max(precio_kg),
+    Varianza = var(precio_kg),
+    Coeficiente_variacion =
+      sd(precio_kg) / mean(precio_kg) * 100
+  ) %>%
+  pivot_longer(
+    cols = everything(),
+    names_to = "Estadístico",
+    values_to = "Valor"
+  )
+
+kable(tabla_2, digits = 2)
+```
+
+Interpretación. Los resultados de la Tabla 2 muestran que el precio promedio del cacao en Zamora Chinchipe fue de 2,49 dólares por kilogramo durante el periodo 2012-2026, mientras que la mediana fue de 2,86 dólares. Los precios presentan una considerable variación, con un valor mínimo de 0,77 dólares y un máximo de 9,20 dólares por kilogramo. Asimismo, el coeficiente de variación del 53,24 % refleja una elevada dispersión de los precios respecto a su promedio. Estas diferencias podrían estar relacionadas con el tipo de cacao comercializado, su presentación, las condiciones del mercado y el periodo de comercialización, factores que pueden influir en los ingresos de los productores.
+
+### Figura 4. Evolución de los precios comerciales del cacao, 2012-2026
+
+```{r}
+precios_anuales <- precios_zamora %>%
+  group_by(anio) %>%
+  summarise(
+    Precio_promedio = mean(precio_kg),
+    Meses_disponibles = n_distinct(mes, na.rm = TRUE),
+    Observaciones = n(),
+    .groups = "drop"
+  )
+
+ggplot(precios_anuales,
+       aes(x = anio, y = Precio_promedio)) +
+  geom_line(
+    color = "#783F04",
+    linewidth = 1.2
+  ) +
+  geom_point(
+    color = "#38761D",
+    size = 3
+  ) +
+  geom_text(
+    aes(label = round(Precio_promedio, 2)),
+    vjust = -1,
+    size = 3
+  ) +
+  scale_x_continuous(breaks = 2012:2026) +
+  scale_y_continuous(
+    expand = expansion(mult = c(0.05, 0.15))
+  ) +
+  labs(
+    x = "Año",
+    y = "Precio promedio (USD/kg)",
+    caption = "Promedios de los registros disponibles por año."
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(
+      angle = 45,
+      hjust = 1
+    )
+  )
+```
+
+Interpretación. La Figura 4 muestra que los precios comerciales del cacao en Zamora Chinchipe han presentado diferentes variaciones durante el periodo 2012-2026. Entre 2012 y 2016 se observa un crecimiento moderado, seguido de una fuerte disminución en 2017. Posteriormente, los precios se recuperaron y mantuvieron cierta estabilidad hasta 2023. El incremento más significativo se registró en 2024 y 2025, alcanzando valores promedio de 5,94 y 5,92 dólares por kilogramo, respectivamente. Este comportamiento podría estar relacionado con cambios en la oferta y demanda del cacao. En 2026 se observa una disminución a 2,20 dólares; sin embargo, este resultado debe interpretarse con precaución, debido a que solamente se dispone de dos registros para dicho año.
+
+### Figura 5. Distribución de los precios comerciales del cacao
+
+```{r}
+ggplot(precios_zamora,
+       aes(x = precio_kg)) +
+  geom_histogram(
+    bins = 25,
+    fill = "#783F04",
+    color = "white"
+  ) +
+  geom_vline(
+    xintercept = mean(precios_zamora$precio_kg),
+    color = "#38761D",
+    linetype = "dashed",
+    linewidth = 1
+  ) +
+  labs(
+    x = "Precio (USD/kg)",
+    y = "Frecuencia",
+    caption = "La línea discontinua representa el precio promedio."
+  ) +
+  theme_minimal()
+```
+
+Interpretación. La Figura 5 muestra que la mayoría de los precios comerciales del cacao se concentran entre 0,77 y 4 dólares por kilogramo, con dos grupos de concentración claramente diferenciados. Este comportamiento podría estar relacionado con las distintas presentaciones del cacao, especialmente entre el cacao en baba y el cacao seco, debido a las diferencias en su procesamiento y comercialización. También se observan pocos registros con precios superiores a los 8 dólares por kilogramo, lo que evidencia que estos valores elevados son poco frecuentes dentro de la base analizada.
+
+### Figura 6. Precio promedio del cacao por cantón
+
+```{r}
+precios_canton <- precios_zamora %>%
+  group_by(canton) %>%
+  summarise(
+    Precio_promedio = mean(precio_kg),
+    Observaciones = n(),
+    .groups = "drop"
+  )
+
+ggplot(precios_canton,
+       aes(x = reorder(canton, Precio_promedio),
+           y = Precio_promedio)) +
+  geom_col(
+    fill = "#38761D",
+    width = 0.65
+  ) +
+  geom_text(
+    aes(label = round(Precio_promedio, 2)),
+    hjust = -0.2,
+    size = 4
+  ) +
+  coord_flip() +
+  scale_y_continuous(
+    expand = expansion(mult = c(0, 0.15))
+  ) +
+  labs(
+    x = "Cantón",
+    y = "Precio promedio (USD/kg)"
+  ) +
+  theme_minimal()
+```
+
+Interpretación. La Figura 6 muestra que El Pangui registra el mayor precio promedio del cacao, con 2,70 dólares por kilogramo, seguido de Centinela del Cóndor y Chinchipe, con 2,43 y 2,41 dólares, respectivamente. Por su parte, Palanda presenta el menor precio promedio, con 2,32 dólares. Aunque las diferencias entre los cantones no son muy amplias, estas podrían estar relacionadas con el tipo de cacao comercializado, las condiciones de negociación y el acceso a los mercados. Sin embargo, los resultados no permiten determinar si estas diferencias se deben exclusivamente a la ubicación geográfica.
+
+### Figura 7. Distribución de los precios comerciales según el tipo de cacao
+
+```{r}
+ggplot(precios_zamora,
+       aes(x = reorder(producto, precio_kg, FUN = median),
+           y = precio_kg,
+           fill = producto)) +
+  geom_boxplot(alpha = 0.8) +
+  coord_flip() +
+  labs(
+    x = "Tipo de producto",
+    y = "Precio (USD/kg)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+Interpretación. La Figura 7 muestra que el cacao seco presenta precios superiores al cacao en baba, lo que podría explicarse por el proceso de fermentación y secado, que requiere mayor tiempo y trabajo antes de su comercialización. Asimismo, el cacao seco fino de aroma presenta algunos precios considerablemente elevados, lo que podría estar relacionado con su calidad y valoración en el mercado. Por otro lado, el cacao en baba registra precios más bajos y una menor dispersión en la mayoría de sus categorías. Estos resultados permiten reconocer la importancia del procesamiento del cacao como una posible alternativa para generar mayor valor comercial.
+
+### Figura 8. Evolución de los precios de compra y venta del cacao
+
+```{r}
+precios_transaccion <- precios_zamora %>%
+  group_by(anio, transaccion) %>%
+  summarise(
+    Precio_promedio = mean(precio_kg),
+    .groups = "drop"
+  )
+
+ggplot(precios_transaccion,
+       aes(x = anio,
+           y = Precio_promedio,
+           color = transaccion)) +
+  geom_line(linewidth = 1.2) +
+  geom_point(size = 2.5) +
+  scale_x_continuous(breaks = 2012:2026) +
+  scale_color_manual(
+    values = c(
+      "Compra" = "#38761D",
+      "Venta" = "#783F04"
+    )
+  ) +
+  labs(
+    x = "Año",
+    y = "Precio promedio (USD/kg)",
+    color = "Transacción"
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position = "bottom",
+    axis.text.x = element_text(
+      angle = 45,
+      hjust = 1
+    )
+  )
+```
+
+Interpretación. La Figura 8 muestra que los precios de venta del cacao son generalmente superiores a los precios de compra durante el periodo analizado. Esta diferencia se hace más evidente en 2024 y 2025, cuando los precios de venta alcanzan sus niveles más elevados. Este comportamiento podría estar relacionado con los procesos de comercialización, transformación del producto y las condiciones del mercado. Sin embargo, la diferencia entre ambos precios no representa necesariamente una ganancia para los intermediarios, debido a que también intervienen los costos de transporte, procesamiento y distribución.
+
+## Síntesis de los resultados
+
+El análisis descriptivo permitió reconocer la importancia ambiental y económica del cacao en Zamora Chinchipe. Las 168 accesiones distribuidas en cuatro zonas geográficas presentan diferentes características genéticas y altitudinales que resaltan la importancia de su conservación. Por otra parte, los 350 registros comerciales muestran diferencias de precios según el cantón, el tipo de cacao, el año y la transacción comercial. Estos resultados permiten identificar el potencial ambiental y comercial del cacao, aunque no demuestran una relación directa entre su diversidad genética y sus precios.
